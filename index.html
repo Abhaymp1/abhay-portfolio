@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhay MP — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1720;
+    --paper:#F3F1EC;
+    --paper-dim:#E7E4DB;
+    --line:#D8D4C8;
+    --amber:#C97A2B;
+    --teal:#2E6E63;
+    --muted:#6B6558;
+    --white:#FFFFFF;
+    --mono: 'JetBrains Mono', monospace;
+    --disp: 'Space Grotesk', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--disp);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--amber);color:var(--white);}
+  a{color:inherit;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,241,236,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 32px;max-width:1080px;margin:0 auto;
+  }
+  .logo{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:0.02em;}
+  .logo span{color:var(--amber);}
+  .navlinks{display:flex;gap:28px;font-family:var(--mono);font-size:13px;}
+  .navlinks a{text-decoration:none;color:var(--muted);transition:color .15s;position:relative;}
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a:focus-visible, a:focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+
+  /* HERO — SQL console */
+  .hero{padding:90px 0 60px;}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;color:var(--teal);
+    letter-spacing:0.08em;text-transform:uppercase;margin-bottom:18px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;background:var(--teal);border-radius:50%;display:inline-block;}
+
+  .console{
+    background:var(--ink);
+    color:#D9DEE4;
+    border-radius:10px;
+    font-family:var(--mono);
+    font-size:14px;
+    box-shadow:0 20px 50px -20px rgba(15,23,32,0.4);
+    overflow:hidden;
+    margin-bottom:36px;
+  }
+  .console-bar{
+    display:flex;align-items:center;gap:7px;
+    padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .dot{width:10px;height:10px;border-radius:50%;}
+  .dot.r{background:#E5726B;} .dot.y{background:#E8B94A;} .dot.g{background:#5EAE85;}
+  .console-title{margin-left:10px;color:#7A8494;font-size:12px;}
+  .console-body{padding:22px 24px 26px;}
+  .cmt{color:#5EAE85;}
+  .kw{color:#E8A96B;}
+  .str{color:#8FB8E8;}
+  .fn{color:#D9B96B;}
+  .out{color:#B9C2CE;white-space:pre-wrap;}
+  #typed-out{border-right:2px solid #D9B96B;}
+
+  h1{
+    font-family:var(--disp);
+    font-weight:700;
+    font-size:clamp(34px,5.2vw,56px);
+    line-height:1.06;
+    letter-spacing:-0.02em;
+    margin-bottom:20px;
+  }
+  h1 em{font-style:normal;color:var(--amber);}
+  .hero-sub{
+    font-size:17px;color:var(--muted);max-width:560px;margin-bottom:32px;
+  }
+  .btnrow{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);font-size:13px;font-weight:600;
+    padding:13px 22px;border-radius:6px;text-decoration:none;
+    display:inline-block;transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary{background:var(--ink);color:var(--paper);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(15,23,32,0.5);}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* SECTION LABEL */
+  .section{padding:70px 0;border-top:1px solid var(--line);}
+  .section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:36px;flex-wrap:wrap;gap:10px;}
+  .section-label{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;}
+  .section-title{font-family:var(--disp);font-weight:700;font-size:28px;letter-spacing:-0.01em;}
+
+  /* STACK / SKILLS */
+  .stackgrid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+  }
+  .stackcell{background:var(--paper);padding:20px 18px;}
+  .stackcell .k{font-family:var(--mono);font-size:11px;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;display:block;}
+  .stackcell .v{font-family:var(--mono);font-size:13.5px;color:var(--ink);}
+
+  /* PROJECTS */
+  .proj{
+    border:1px solid var(--line);border-radius:10px;background:var(--paper);
+    margin-bottom:20px;overflow:hidden;transition:border-color .15s;
+  }
+  .proj:hover{border-color:var(--ink);}
+  .proj-head{
+    padding:24px 26px;display:flex;justify-content:space-between;gap:20px;align-items:flex-start;
+    cursor:pointer;
+  }
+  .proj-id{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:6px;display:block;}
+  .proj-name{font-family:var(--disp);font-weight:600;font-size:20px;margin-bottom:8px;}
+  .proj-desc{color:var(--muted);font-size:14.5px;max-width:600px;}
+  .proj-metric{
+    font-family:var(--mono);text-align:right;flex-shrink:0;min-width:110px;
+  }
+  .proj-metric .num{font-size:22px;font-weight:700;color:var(--amber);display:block;}
+  .proj-metric .lab{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;}
+  .proj-tags{padding:0 26px 22px;display:flex;gap:8px;flex-wrap:wrap;}
+  .tag{
+    font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:4px;
+    background:var(--paper-dim);color:var(--muted);border:1px solid var(--line);
+  }
+
+  /* EXPERIENCE */
+  .exp-row{
+    display:grid;grid-template-columns:140px 1fr;gap:24px;padding:20px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .exp-row:last-child{border-bottom:none;}
+  .exp-date{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding-top:2px;}
+  .exp-role{font-weight:600;font-size:16px;margin-bottom:4px;}
+  .exp-org{color:var(--teal);font-family:var(--mono);font-size:13px;margin-bottom:6px;}
+  .exp-desc{color:var(--muted);font-size:14px;}
+
+  /* CONTACT / FOOTER */
+  footer{border-top:1px solid var(--line);padding:56px 0 40px;}
+  .contact-title{font-family:var(--disp);font-weight:700;font-size:30px;margin-bottom:16px;letter-spacing:-0.01em;}
+  .contact-row{display:flex;gap:24px;flex-wrap:wrap;font-family:var(--mono);font-size:13.5px;margin-top:20px;}
+  .contact-row a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px;transition:border-color .15s;}
+  .contact-row a:hover{border-color:var(--amber);}
+  .foot-note{margin-top:44px;font-family:var(--mono);font-size:11.5px;color:var(--muted);}
+
+  @media (max-width:640px){
+    .navlinks{display:none;}
+    .exp-row{grid-template-columns:1fr;gap:6px;}
+    .proj-head{flex-direction:column;}
+    .proj-metric{text-align:left;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    #typed-out{border-right:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">abhay<span>.mp</span></div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Available for data analyst roles · Bengaluru, IN</div>
+
+    <div class="console">
+      <div class="console-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="console-title">query — profile.sql</span>
+      </div>
+      <div class="console-body">
+        <div><span class="cmt">-- who's building this dashboard?</span></div>
+        <div><span class="kw">SELECT</span> name, title, based_in <span class="kw">FROM</span> analysts <span class="kw">WHERE</span> handle = <span class="str">'abhay_mp'</span>;</div>
+        <br>
+        <div class="out" id="typed-out"></div>
+      </div>
+    </div>
+
+    <h1>Turning raw rows<br>into <em>decisions.</em></h1>
+    <p class="hero-sub">I'm Abhay MP, a data analyst who builds dashboards, pipelines and models that people actually use — from SQL and Python to Power BI, end to end.</p>
+    <div class="btnrow">
+      <a class="btn btn-primary" href="#work">View projects ↓</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Selected work</div>
+        <div class="section-title">Projects</div>
+      </div>
+      <div class="section-label">05 shipped</div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <div>
+          <span class="proj-id">01 · Flagship</span>
+          <div class="proj-name">City Pulse</div>
+          <div class="proj-desc">Bengaluru urban analytics dashboard — turning civic and mobility data into a live, explorable city health view.</div>
+        </div>
+        <div class="proj-metric"><span class="num">01</span><span class="lab">Flagship build</span></div>
+      </div>
+      <div class="proj-tags">
+        <span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">Urban data</span>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <div>
+          <span class="proj-id">02 · RAG + Text2SQL</span>
+          <div class="proj-name">Natural-language database querying</div>
+          <div class="proj-desc">A retrieval-augmented pipeline that turns plain-English questions into SQL, letting non-technical users query a database directly.</div>
+        </div>
+        <div class="proj-metric"><span class="num">NL→SQL</span><span class="lab">Pipeline</span></div>
+      </div>
+      <div class="proj-tags">
+        <span class="tag">Python</span><span class="tag">LLM API</span><span class="tag">PostgreSQL</span><span class="tag">RAG</span>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <div>
+          <span class="proj-id">03 · HR Analytics</span>
+          <div class="proj-name">HR Attrition Dashboard</div>
+          <div class="proj-desc">Interactive Power BI dashboard surfacing attrition drivers and department-level risk across the full employee dataset.</div>
+        </div>
+        <div class="proj-metric"><span class="num">1,470</span><span class="lab">Records</span></div>
+      </div>
+      <div class="proj-tags">
+        <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">HR data</span>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <div>
+          <span class="proj-id">04 · Product analytics</span>
+          <div class="proj-name">SaaS Product Analytics</div>
+          <div class="proj-desc">Cohort and funnel analysis in SQL to trace activation, retention and drop-off across the product's user lifecycle.</div>
+        </div>
+        <div class="proj-metric"><span class="num">50K+</span><span class="lab">Rows analyzed</span></div>
+      </div>
+      <div class="proj-tags">
+        <span class="tag">SQL</span><span class="tag">Cohort analysis</span><span class="tag">Funnels</span>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head">
+        <div>
+          <span class="proj-id">05 · Published research</span>
+          <div class="proj-name">PERN Stack On-Demand Service App</div>
+          <div class="proj-desc">Co-authored IEEE Kerala Section publication; designed the PostgreSQL schema, data migration and Figma UI across three user roles.</div>
+        </div>
+        <div class="proj-metric"><span class="num">IEEE</span><span class="lab">Publication</span></div>
+      </div>
+      <div class="proj-tags">
+        <span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">Node</span><span class="tag">Figma</span>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="section" id="stack">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Toolbox</div>
+        <div class="section-title">Stack</div>
+      </div>
+    </div>
+    <div class="stackgrid">
+      <div class="stackcell"><span class="k">Query</span><span class="v">SQL · PostgreSQL</span></div>
+      <div class="stackcell"><span class="k">Analysis</span><span class="v">Python · Pandas · NumPy</span></div>
+      <div class="stackcell"><span class="k">Modeling</span><span class="v">Scikit-learn</span></div>
+      <div class="stackcell"><span class="k">Visualization</span><span class="v">Power BI · Excel</span></div>
+      <div class="stackcell"><span class="k">Versioning</span><span class="v">Git</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Track record</div>
+        <div class="section-title">Experience</div>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-date">Apr 2026 — Now</div>
+      <div>
+        <div class="exp-role">Junior Data Analyst</div>
+        <div class="exp-org">Neo Learners</div>
+        <div class="exp-desc">Working across SQL, Python and Power BI to turn operational data into reporting and insight.</div>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-date">Internship</div>
+      <div>
+        <div class="exp-role">Data Analytics Intern</div>
+        <div class="exp-org">ReverTech Solutions</div>
+        <div class="exp-desc">Cleaned and modeled 5,000+ IoT sensor records using Python and ML techniques.</div>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-date">Training</div>
+      <div>
+        <div class="exp-role">Data Analytics Program</div>
+        <div class="exp-org">Qspiders</div>
+        <div class="exp-desc">Foundational training across SQL, Python and BI tooling.</div>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-date">Education</div>
+      <div>
+        <div class="exp-role">B.Tech, Computer Science &amp; Design</div>
+        <div class="exp-org">Vimal Jyothi Engineering College</div>
+        <div class="exp-desc">Co-authored an IEEE Kerala Section publication on a PERN stack on-demand service application.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-title">Let's talk data.</div>
+    <p style="color:var(--muted);max-width:480px;">Open to data analyst roles and freelance analytics work. The fastest way to reach me is email.</p>
+    <div class="contact-row">
+      <a href="mailto:abhaymp268@gmail.com">Email →</a>
+      <a href="https://www.linkedin.com/in/abhay-mp/" target="_blank" rel="noopener">LinkedIn →</a>
+      <a href="#" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+    <div class="foot-note">Edit the GitHub link above with your real profile URL. © 2026 Abhay MP.</div>
+  </div>
+</footer>
+
+<script>
+  const line = "abhay_mp        |  Data Analyst      |  Bengaluru, IN";
+  const el = document.getElementById('typed-out');
+  let i = 0;
+  function type(){
+    if(i <= line.length){
+      el.textContent = line.slice(0, i);
+      i++;
+      setTimeout(type, 28);
+    } else {
+      el.style.borderRight = 'none';
+    }
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = line;
+  } else {
+    type();
+  }
+</script>
+
+</body>
+</html>
